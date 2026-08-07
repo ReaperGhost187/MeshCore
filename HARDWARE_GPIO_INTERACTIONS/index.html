@@ -1,0 +1,1460 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentation for the open source MeshCore firmware">
+      
+      
+      
+        <link rel="canonical" href="https://meshcore-dev.github.io/meshcore/HARDWARE_GPIO_INTERACTIONS/">
+      
+      
+        <link rel="prev" href="../BUILD_AND_FLASH/">
+      
+      
+        <link rel="next" href="../HARDWARE_MATRIX/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Hardware GPIO & Interaction Map — RAK3401 Stack - MeshCore Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../_stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#hardware-gpio-interaction-map-rak3401-stack" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="MeshCore Docs" class="md-header__button md-logo" aria-label="MeshCore Docs" data-md-component="logo">
+      
+  <img src="../_assets/meshcore.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MeshCore Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Hardware GPIO &amp; Interaction Map — RAK3401 Stack
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/meshcore-dev/meshcore/" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    meshcore-dev/meshcore
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="MeshCore Docs" class="md-nav__button md-logo" aria-label="MeshCore Docs" data-md-component="logo">
+      
+  <img src="../_assets/meshcore.svg" alt="logo">
+
+    </a>
+    MeshCore Docs
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/meshcore-dev/meshcore/" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    meshcore-dev/meshcore
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BUILD_AND_FLASH/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build and Flash — W7EWH / David RAK3401 Profiles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hardware GPIO &amp; Interaction Map — RAK3401 Stack
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hardware GPIO &amp; Interaction Map — RAK3401 Stack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#gpio-ownership-one-primary-owner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GPIO ownership (one primary owner)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interaction-diagram" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interaction diagram
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#power-sequencing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Power sequencing
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Power sequencing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#boot-safe-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Boot (safe order)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#radio-tx" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Radio TX
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GPS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#brownout-sleep-wake" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Brownout / sleep / wake
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shutdown-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shutdown order
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interrupt-startup-race-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interrupt / startup race analysis
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#static-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Static analysis
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-docs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related docs
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../HARDWARE_MATRIX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hardware Matrix — RAK3401 Shared Stack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UPSTREAM_VERSION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upstream firmware / version record
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../VERIFICATION_CHECKLIST/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verification Checklist — RAK3401 Shared Profiles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../W7EWH_RAK3401_PROFILES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    W7EWH / David RAK3401 Shared Firmware Profiles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli_commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI Commands
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../companion_protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Companion Protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Local Documentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frequently Asked Questions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kiss_modem_protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MeshCore KISS Modem Protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nrf52_power_management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    nRF52 Power Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../number_allocations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Number Allocations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../packet_format/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Packet Format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../payloads/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Payload Format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../qr_codes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    QR Codes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stats_binary_frames/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stats Binary Frame Structures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../terminal_chat_cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terminal Chat CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#gpio-ownership-one-primary-owner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GPIO ownership (one primary owner)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interaction-diagram" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interaction diagram
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#power-sequencing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Power sequencing
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Power sequencing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#boot-safe-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Boot (safe order)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#radio-tx" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Radio TX
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GPS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#brownout-sleep-wake" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Brownout / sleep / wake
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shutdown-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shutdown order
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interrupt-startup-race-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interrupt / startup race analysis
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#static-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Static analysis
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-docs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related docs
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/meshcore-dev/meshcore/edit/main/docs/HARDWARE_GPIO_INTERACTIONS.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="hardware-gpio-interaction-map-rak3401-stack">Hardware GPIO &amp; Interaction Map — RAK3401 Stack</h1>
+<p>Target hardware: <strong>RAK3401</strong> + <strong>RAK13302</strong> + <strong>RAK19007</strong> (+ RAK12500 or RAK12501 in Slot A).</p>
+<p>Contract source: <code>variants/rak3401/GpioOwnership.h</code>.</p>
+<h2 id="gpio-ownership-one-primary-owner">GPIO ownership (one primary owner)</h2>
+<table>
+<thead>
+<tr>
+<th>GPIO (Arduino #)</th>
+<th>Port</th>
+<th>Primary owner</th>
+<th>Also named / aliased</th>
+<th>Shared?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>P0.03</td>
+<td>LoRa SPI1 SCK</td>
+<td><code>PIN_QSPI_SCK</code> (unused flash template)</td>
+<td>Alias only — LoRa owns</td>
+</tr>
+<tr>
+<td>4</td>
+<td>P0.04</td>
+<td><strong>LoRa RESET</strong></td>
+<td><code>WB_IO4</code></td>
+<td><strong>YES — do not use as WisBlock IO</strong></td>
+</tr>
+<tr>
+<td>5</td>
+<td>P0.05</td>
+<td>VBAT ADC</td>
+<td>LPCOMP AIN3 (SYSTEMOFF wake only)</td>
+<td><strong>Time-mux</strong> ADC↔LPCOMP</td>
+</tr>
+<tr>
+<td>9</td>
+<td>P0.09</td>
+<td><strong>LoRa BUSY</strong></td>
+<td><code>WB_IO5</code>, <code>NFC1</code></td>
+<td><strong>YES — LoRa only</strong></td>
+</tr>
+<tr>
+<td>10</td>
+<td>P0.10</td>
+<td><strong>LoRa DIO1 IRQ</strong></td>
+<td><code>NFC2</code></td>
+<td><strong>YES — LoRa IRQ only</strong></td>
+</tr>
+<tr>
+<td>13</td>
+<td>P0.13</td>
+<td>I2C SDA</td>
+<td>GNSS I2C (RAK12500), OLED, RTC</td>
+<td>Shared bus, multi-drop OK</td>
+</tr>
+<tr>
+<td>14</td>
+<td>P0.14</td>
+<td>I2C SCL</td>
+<td>same</td>
+<td>Shared bus</td>
+</tr>
+<tr>
+<td>15</td>
+<td>P0.15</td>
+<td>GPS UART RX</td>
+<td>Serial1</td>
+<td>GPS</td>
+</tr>
+<tr>
+<td>16</td>
+<td>P0.16</td>
+<td>GPS UART TX</td>
+<td>Serial1</td>
+<td>GPS</td>
+</tr>
+<tr>
+<td>17</td>
+<td>P0.17</td>
+<td>GPS PPS in</td>
+<td>WB_IO1</td>
+<td>GPS input</td>
+</tr>
+<tr>
+<td>21</td>
+<td>P0.21</td>
+<td><strong>FEM CSD/CPS</strong></td>
+<td><code>SX126X_POWER_EN</code>, WB_IO3</td>
+<td>PA/FEM</td>
+</tr>
+<tr>
+<td>26</td>
+<td>P0.26</td>
+<td>LoRa NSS/CS</td>
+<td><code>PIN_QSPI_CS</code></td>
+<td>Alias only — LoRa owns</td>
+</tr>
+<tr>
+<td>29</td>
+<td>P0.29</td>
+<td>LoRa SPI1 MISO</td>
+<td>QSPI/A3 aliases</td>
+<td>LoRa</td>
+</tr>
+<tr>
+<td>30</td>
+<td>P0.30</td>
+<td>LoRa SPI1 MOSI</td>
+<td>QSPI/A4 aliases</td>
+<td>LoRa</td>
+</tr>
+<tr>
+<td>31</td>
+<td>P0.31</td>
+<td>Companion UI btn</td>
+<td><code>PIN_A1</code>/<code>PIN_A5</code>/<code>PIN_USER_BTN_ANA</code></td>
+<td>UI when enabled</td>
+</tr>
+<tr>
+<td>34</td>
+<td>P0.34</td>
+<td><strong>3V3_S + PA 5V boost</strong></td>
+<td><code>PIN_3V3_EN</code>, <code>WB_IO2</code></td>
+<td><strong>YES — power rail; GPS must not drive LOW</strong></td>
+</tr>
+<tr>
+<td>35</td>
+<td>P1.03</td>
+<td>LED1</td>
+<td></td>
+<td>LED</td>
+</tr>
+<tr>
+<td>36</td>
+<td>P1.04</td>
+<td>LED2</td>
+<td></td>
+<td>LED</td>
+</tr>
+</tbody>
+</table>
+<p>SX1262 <strong>DIO2→CTX</strong> is an on-module RF connection (not a host GPIO). Host must not bit-bang PA TX/RX.</p>
+<h2 id="interaction-diagram">Interaction diagram</h2>
+<pre><code class="language-mermaid">flowchart TB
+  subgraph MCU[&quot;RAK3401 nRF52840&quot;]
+    CPU[CPU / SoftDevice]
+    WDT[App WDT - repeater]
+    ADC[ADC VBAT P0.05]
+    LPCOMP[LPCOMP AIN3 - SYSTEMOFF wake]
+    SPI1[SPI1]
+    I2C[I2C0]
+    UART1[Serial1]
+    GPIO[GPIO]
+  end
+
+  subgraph LORA[&quot;RAK13302 LoRa&quot;]
+    SX[SX1262]
+    FEM[SKY66122 FEM]
+    BOOST[5V boost U5]
+  end
+
+  subgraph GPSBOX[&quot;Slot A GNSS&quot;]
+    GPS12500[RAK12500 I2C+UART]
+    GPS12501[RAK12501 UART]
+  end
+
+  subgraph BASE[&quot;RAK19007&quot;]
+    RAIL[3V3_S rail]
+  end
+
+  CPU --&gt; SPI1
+  SPI1 --&gt;|SCK 3 MOSI 30 MISO 29 NSS 26| SX
+  GPIO --&gt;|RESET 4| SX
+  GPIO --&gt;|BUSY 9| SX
+  GPIO --&gt;|DIO1 IRQ 10| SX
+  SX --&gt;|DIO2 CTX on-module| FEM
+  GPIO --&gt;|IO3 / P0.21 FEM enable| FEM
+  GPIO --&gt;|IO2 / P0.34| RAIL
+  RAIL --&gt; BOOST
+  BOOST --&gt; FEM
+  RAIL --&gt; GPS12500
+  RAIL --&gt; GPS12501
+  I2C --&gt;|0x42| GPS12500
+  UART1 --&gt;|15/16| GPS12500
+  UART1 --&gt;|15/16| GPS12501
+  ADC --&gt; CPU
+  LPCOMP -.-&gt;|only after brownout shutdown| CPU
+  WDT --&gt; CPU
+  CPU --&gt;|BLE SoftDevice - companions| BLE[BLE radio]
+</code></pre>
+<h2 id="power-sequencing">Power sequencing</h2>
+<h3 id="boot-safe-order">Boot (safe order)</h3>
+<ol>
+<li><code>initVariant()</code> — LED off, <strong>IO2/3V3_S HIGH</strong></li>
+<li><code>RAK3401Board::begin()</code></li>
+<li>DCDC enable</li>
+<li>I2C begin</li>
+<li>Assert <strong>IO2</strong> HIGH, settle <strong>20 ms</strong> (boost + 3V3_S)</li>
+<li>FEM pin OUTPUT <strong>LOW</strong></li>
+<li><code>checkBootVoltage()</code> (may SYSTEMOFF if VBAT &lt; 3300 mV and no VBUS)</li>
+<li>FEM <strong>HIGH</strong>, settle <strong>5 ms</strong></li>
+<li><code>radio_init()</code> — SX1262 SPI + DIO1 ISR attach</li>
+<li>Filesystem / mesh prefs</li>
+<li><strong>GPS/sensors</strong> (companions: before BLE; repeater: before WDT)</li>
+<li>BLE SoftDevice (companions only)</li>
+<li>Watchdog arm (David repeater only)</li>
+</ol>
+<h3 id="radio-tx">Radio TX</h3>
+<ol>
+<li><code>onBeforeTransmit()</code> re-asserts IO2 + FEM HIGH</li>
+<li>Optional VBAT warn if &lt; 3600 mV</li>
+<li>SX1262 TX; <strong>DIO2→CTX</strong> switches FEM path in hardware</li>
+<li><code>onAfterTransmit()</code> — no host PA GPIO toggle required</li>
+</ol>
+<h3 id="gps">GPS</h3>
+<ul>
+<li>Probe <strong>Slot A / IO2 only</strong> on this stack</li>
+<li>Never drive IO2 LOW (would kill PA boost)</li>
+<li>Never probe IO4/IO5 (RESET/BUSY)</li>
+</ul>
+<h3 id="brownout-sleep-wake">Brownout / sleep / wake</h3>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Boot protect</td>
+<td>FEM off path → IO2 low → LPCOMP+VBUS wake → SYSTEMOFF</td>
+</tr>
+<tr>
+<td>Runtime sleep (nRF idle)</td>
+<td><code>sd_app_evt_wait</code> / WFE; LoRa IRQ or BLE can wake</td>
+</tr>
+<tr>
+<td>Wake from boot-protect</td>
+<td>LPCOMP up or VBUS</td>
+</tr>
+</tbody>
+</table>
+<h3 id="shutdown-order">Shutdown order</h3>
+<ol>
+<li>FEM CSD LOW  </li>
+<li>Short delay  </li>
+<li>IO2 / 3V3_S LOW  </li>
+<li>LPCOMP arm if voltage reason  </li>
+<li>SYSTEMOFF  </li>
+</ol>
+<h2 id="interrupt-startup-race-analysis">Interrupt / startup race analysis</h2>
+<table>
+<thead>
+<tr>
+<th>Actors</th>
+<th>Risk</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LoRa DIO1 ISR vs main loop</td>
+<td>Flag-only ISR (<code>setFlag</code>)</td>
+<td>Keep ISR minimal (already)</td>
+</tr>
+<tr>
+<td>GPS Serial1/I2C probe vs BLE SoftDevice</td>
+<td>Probe delays during advertising</td>
+<td>Companions now start <strong>sensors before BLE</strong></td>
+</tr>
+<tr>
+<td>GPS vs LoRa</td>
+<td>Shared IO2 historically</td>
+<td>PA-safe GPS policy; IO2 stays HIGH</td>
+</tr>
+<tr>
+<td>WDT vs BLE</td>
+<td>Companion BLE + app WDT</td>
+<td>WDT <strong>only</strong> on repeater build (no companion BLE stack)</td>
+</tr>
+<tr>
+<td>WDT vs GPS</td>
+<td>Long NMEA wait</td>
+<td>WDT armed <strong>after</strong> GPS init on repeater</td>
+</tr>
+<tr>
+<td>ADC vs LPCOMP on P0.05</td>
+<td>Dual use</td>
+<td>ADC while running; LPCOMP only in SYSTEMOFF config</td>
+</tr>
+<tr>
+<td>SoftDevice vs raw WDT</td>
+<td>Possible coexistence issues</td>
+<td>Repeater avoids BLE; feed WDT in main loop</td>
+</tr>
+</tbody>
+</table>
+<h2 id="static-analysis">Static analysis</h2>
+<ul>
+<li>Global MeshCore <code>arduino_base</code> uses <code>-w</code> (warnings off).</li>
+<li>RAK3401 profiles <strong><code>build_unflags = -w</code></strong> and enable <code>-Wall -Wextra -Wpointer-arith -Werror=return-type -Werror=uninitialized</code>. Framework-noisy checks (<code>-Wshadow</code>, <code>-Wundef</code>, <code>-Wsign-compare</code>, <code>-Wreorder</code>) are suppressed as not practical on Arduino/nRF52.</li>
+<li>Real issues fixed under these flags:</li>
+<li><code>PIN_GPS_RX</code>/<code>PIN_GPS_TX</code> redefine overwriting MeshCore UART mapping</li>
+<li><code>ADC_MULTIPLIER</code> conflict (<code>1.73</code> in <code>variant.h</code> vs board mV formula)</li>
+<li><code>RAK12035_SoilMoisture::sensor_on()</code> missing <code>return true</code> (<code>-Werror=return-type</code>)</li>
+<li><code>MicroNMEALocationProvider</code> ctor member init order</li>
+<li><code>clang-tidy</code> is <strong>not installed</strong> on this build host; rely on GCC warnings + GPIO <code>static_assert</code>s in <code>GpioOwnership.h</code>.</li>
+</ul>
+<h2 id="related-docs">Related docs</h2>
+<ul>
+<li><a href="../HARDWARE_MATRIX/">HARDWARE_MATRIX.md</a></li>
+<li><a href="../VERIFICATION_CHECKLIST/">VERIFICATION_CHECKLIST.md</a></li>
+<li><a href="../nrf52_power_management/">nrf52_power_management.md</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.action.edit", "content.code.copy", "search.highlight", "search.suggest"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

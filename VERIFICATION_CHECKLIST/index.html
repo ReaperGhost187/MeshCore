@@ -1,0 +1,1397 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentation for the open source MeshCore firmware">
+      
+      
+      
+        <link rel="canonical" href="https://meshcore-dev.github.io/meshcore/VERIFICATION_CHECKLIST/">
+      
+      
+        <link rel="prev" href="../UPSTREAM_VERSION/">
+      
+      
+        <link rel="next" href="../W7EWH_RAK3401_PROFILES/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Verification Checklist — RAK3401 Shared Profiles - MeshCore Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../_stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#verification-checklist-rak3401-shared-profiles" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="MeshCore Docs" class="md-header__button md-logo" aria-label="MeshCore Docs" data-md-component="logo">
+      
+  <img src="../_assets/meshcore.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MeshCore Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Verification Checklist — RAK3401 Shared Profiles
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/meshcore-dev/meshcore/" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    meshcore-dev/meshcore
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="MeshCore Docs" class="md-nav__button md-logo" aria-label="MeshCore Docs" data-md-component="logo">
+      
+  <img src="../_assets/meshcore.svg" alt="logo">
+
+    </a>
+    MeshCore Docs
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/meshcore-dev/meshcore/" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    meshcore-dev/meshcore
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BUILD_AND_FLASH/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build and Flash — W7EWH / David RAK3401 Profiles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../HARDWARE_GPIO_INTERACTIONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hardware GPIO &amp; Interaction Map — RAK3401 Stack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../HARDWARE_MATRIX/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hardware Matrix — RAK3401 Shared Stack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UPSTREAM_VERSION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upstream firmware / version record
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verification Checklist — RAK3401 Shared Profiles
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verification Checklist — RAK3401 Shared Profiles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-pa-enable-timing-safe-startup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. PA enable timing &amp; safe startup
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-brownout-under-repeated-1-w-transmissions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Brownout under repeated 1 W transmissions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-watchdog-recovery-david-repeater" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Watchdog recovery (David repeater)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-gps-detection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. GPS detection
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. GPS detection">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-everett-rak12500-everett-companion-rak12500" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Everett — RAK12500 (everett-companion-rak12500)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-david-rak12501-david-companion-rak12501-repeater" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 David — RAK12501 (david-companion-rak12501 / repeater)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-ble-companion-behavior" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. BLE / companion behavior
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-repeater-mode-david" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Repeater mode (David)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#serial-helpers-repeater" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Serial helpers (repeater)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#code-polish-applied-for-this-phase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Code polish applied for this phase
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../W7EWH_RAK3401_PROFILES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    W7EWH / David RAK3401 Shared Firmware Profiles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli_commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI Commands
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../companion_protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Companion Protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Local Documentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frequently Asked Questions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kiss_modem_protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MeshCore KISS Modem Protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nrf52_power_management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    nRF52 Power Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../number_allocations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Number Allocations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../packet_format/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Packet Format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../payloads/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Payload Format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../qr_codes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    QR Codes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stats_binary_frames/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stats Binary Frame Structures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../terminal_chat_cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terminal Chat CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-pa-enable-timing-safe-startup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. PA enable timing &amp; safe startup
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-brownout-under-repeated-1-w-transmissions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Brownout under repeated 1 W transmissions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-watchdog-recovery-david-repeater" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Watchdog recovery (David repeater)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-gps-detection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. GPS detection
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. GPS detection">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-everett-rak12500-everett-companion-rak12500" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Everett — RAK12500 (everett-companion-rak12500)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-david-rak12501-david-companion-rak12501-repeater" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 David — RAK12501 (david-companion-rak12501 / repeater)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-ble-companion-behavior" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. BLE / companion behavior
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-repeater-mode-david" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Repeater mode (David)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#serial-helpers-repeater" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Serial helpers (repeater)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#code-polish-applied-for-this-phase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Code polish applied for this phase
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/meshcore-dev/meshcore/edit/main/docs/VERIFICATION_CHECKLIST.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="verification-checklist-rak3401-shared-profiles">Verification Checklist — RAK3401 Shared Profiles</h1>
+<p>Hardware-on checks for polish/robustness. Build first (<code>scripts/build-all-profiles.ps1</code>), flash locally, then run each section. <strong>Do not flash from CI.</strong></p>
+<p>Common stack: RAK3401 + RAK13302 + RAK19007. Antenna attached before TX. Battery or EX_5V required for high PA power.</p>
+<h2 id="1-pa-enable-timing-safe-startup">1. PA enable timing &amp; safe startup</h2>
+<p><strong>Profiles:</strong> any of the three</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Action</th>
+<th>Pass criteria</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.1</td>
+<td>Cold boot with solid battery (&gt;3.7 V) + antenna</td>
+<td>Serial shows normal boot; radio init succeeds (no <code>radio init failed</code>)</td>
+</tr>
+<tr>
+<td>1.2</td>
+<td>Measure / observe boot order</td>
+<td><code>PIN_3V3_EN</code> high before FEM enable; FEM (<code>SX126X_POWER_EN</code> / IO3) high before first TX</td>
+</tr>
+<tr>
+<td>1.3</td>
+<td>Boot with USB only (no battery) if available</td>
+<td>Boot may skip voltage lockout via VBUS; PA may be weak — no crash/boot-loop</td>
+</tr>
+<tr>
+<td>1.4</td>
+<td>Boot with battery below ~3.3 V (no USB)</td>
+<td>Device enters boot-protect SYSTEMOFF (no flash thrash / boot loop)</td>
+</tr>
+<tr>
+<td>1.5</td>
+<td>First TX after boot (<code>advert</code> / app send)</td>
+<td>Packet leaves air; no immediate brownout reset</td>
+</tr>
+</tbody>
+</table>
+<p>Firmware expectations (code-reviewed):</p>
+<ul>
+<li><code>RAK3401Board::begin()</code>: 3V3_S/boost settle <strong>20 ms</strong> → FEM off during <code>checkBootVoltage</code> → FEM on + <strong>5 ms</strong> settle</li>
+<li>TX path asserts rails in <code>onBeforeTransmit()</code>; CTX remains SX1262 DIO2 hardware switch</li>
+<li>GPS probe <strong>must not</strong> drop <code>WB_IO2</code> or touch <code>WB_IO4</code>/<code>WB_IO5</code> on this stack</li>
+</ul>
+<h2 id="2-brownout-under-repeated-1-w-transmissions">2. Brownout under repeated 1 W transmissions</h2>
+<p><strong>Profiles:</strong> companions (TX 22) and/or repeater with <code>set tx 22</code></p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Action</th>
+<th>Pass criteria</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.1</td>
+<td>Charge battery ≥4.0 V, set <code>set tx 22</code>, send repeated adverts/flood for ≥5 min</td>
+<td>Node stays up; mesh peers hear traffic</td>
+</tr>
+<tr>
+<td>2.2</td>
+<td>Watch serial for <code>PWRMGT: TX warning VBAT=...</code></td>
+<td>Warnings acceptable under sag; no hard lockup</td>
+</tr>
+<tr>
+<td>2.3</td>
+<td>Repeat at lower state of charge (~3.6–3.7 V)</td>
+<td>Prefer lower <code>set tx</code> if PA collapses; node should not corrupt FS</td>
+</tr>
+<tr>
+<td>2.4</td>
+<td>Confirm runtime TX still adjustable</td>
+<td><code>set tx 14</code> then <code>get tx</code> (or app equivalent) applies without rebuild</td>
+</tr>
+</tbody>
+</table>
+<p>Notes:</p>
+<ul>
+<li>Boot lockout threshold is <strong>3300 mV</strong> (<code>PWRMGT_VOLTAGE_BOOTLOCK</code>)</li>
+<li>TX warn threshold is <strong>3600 mV</strong> (<code>RAK13302_TX_WARN_MV</code>)</li>
+<li>Full ~30 dBm needs adequate pack / EX_5V; USB-only is not a 1 W test</li>
+</ul>
+<h2 id="3-watchdog-recovery-david-repeater">3. Watchdog recovery (David repeater)</h2>
+<p><strong>Profile:</strong> <code>david-repeater-rak12501</code></p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Action</th>
+<th>Pass criteria</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3.1</td>
+<td>Boot, serial: <code>reliability</code></td>
+<td>Shows <code>reboot_count</code>, <code>wdt=armed</code>, <code>timeout_s=60</code></td>
+</tr>
+<tr>
+<td>3.2</td>
+<td>Note <code>reboot_count=N</code>, run <code>wdt test</code></td>
+<td>Reply confirms feed stopped</td>
+</tr>
+<tr>
+<td>3.3</td>
+<td>Wait ≤ ~60–70 s</td>
+<td>Device resets; boot log <code>last_reset_watchdog=yes</code></td>
+</tr>
+<tr>
+<td>3.4</td>
+<td>Run <code>reliability</code> again</td>
+<td><code>reboot_count=N+1</code> persisted across WDT reset</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-gps-detection">4. GPS detection</h2>
+<h3 id="41-everett-rak12500-everett-companion-rak12500">4.1 Everett — RAK12500 (<code>everett-companion-rak12500</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Action</th>
+<th>Pass criteria</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4.1.1</td>
+<td>RAK12500 in Slot A, antenna outdoors/window</td>
+<td>Boot detects GNSS (I2C u-blox preferred)</td>
+</tr>
+<tr>
+<td>4.1.2</td>
+<td>Companion app / UI GPS setting</td>
+<td>GPS available; location updates when active</td>
+</tr>
+<tr>
+<td>4.1.3</td>
+<td>Confirm PA still works after GPS init</td>
+<td>LoRa TX/RX still functions (IO2 never left low)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="42-david-rak12501-david-companion-rak12501-repeater">4.2 David — RAK12501 (<code>david-companion-rak12501</code> / repeater)</h3>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Action</th>
+<th>Pass criteria</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4.2.1</td>
+<td>RAK12501 in Slot A</td>
+<td>Boot detects UART/NMEA (<code>Serial GPS / RAK12501</code>)</td>
+</tr>
+<tr>
+<td>4.2.2</td>
+<td>Companion: GPS on + sky view</td>
+<td>Fix / coordinates appear</td>
+</tr>
+<tr>
+<td>4.2.3</td>
+<td>Repeater: default GPS off, fixed lat/lon</td>
+<td><code>gps</code> reports off; <code>set lat</code> / <code>set lon</code> (or prefs) used for advert location</td>
+</tr>
+<tr>
+<td>4.2.4</td>
+<td>Repeater optional low-duty</td>
+<td><code>gps on</code> + interval prefs work without killing PA rail</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-ble-companion-behavior">5. BLE / companion behavior</h2>
+<p><strong>Profiles:</strong> <code>everett-companion-rak12500</code>, <code>david-companion-rak12501</code></p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Action</th>
+<th>Pass criteria</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5.1</td>
+<td>Power on, scan BLE</td>
+<td>Advertises as <code>W7EWH Companion</code> / <code>David Companion</code></td>
+</tr>
+<tr>
+<td>5.2</td>
+<td>Pair with MeshCore app (PIN <code>123456</code> unless randomized with display)</td>
+<td>Connect + sync contacts/channels</td>
+</tr>
+<tr>
+<td>5.3</td>
+<td>Send/receive message via LoRa through companion</td>
+<td>End-to-end OK</td>
+</tr>
+<tr>
+<td>5.4</td>
+<td>Disconnect / reconnect BLE</td>
+<td>Recovers without hard reset</td>
+</tr>
+<tr>
+<td>5.5</td>
+<td>Adjust TX from app</td>
+<td>Power change sticks across reconnect</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-repeater-mode-david">6. Repeater mode (David)</h2>
+<p><strong>Profile:</strong> <code>david-repeater-rak12501</code></p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Action</th>
+<th>Pass criteria</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6.1</td>
+<td>Boot serial shows identity / pubkey</td>
+<td>Name defaults toward <code>David Repeater</code></td>
+</tr>
+<tr>
+<td>6.2</td>
+<td>No continuous companion BLE UART service</td>
+<td>Reduced BLE activity (OTA only if <code>start ota</code>)</td>
+</tr>
+<tr>
+<td>6.3</td>
+<td><code>advert</code> / zero-hop advert</td>
+<td>Neighbors see repeater</td>
+</tr>
+<tr>
+<td>6.4</td>
+<td>Two companions via repeater path</td>
+<td>Multi-hop / repeat works</td>
+</tr>
+<tr>
+<td>6.5</td>
+<td><code>get airtime</code> / duty settings</td>
+<td>Conservative default (<code>DEFAULT_AIRTIME_FACTOR=3.0</code> on fresh prefs)</td>
+</tr>
+<tr>
+<td>6.6</td>
+<td><code>set tx</code> 10–22</td>
+<td>Not hard-locked to 1 W; default build is 14</td>
+</tr>
+</tbody>
+</table>
+<h2 id="serial-helpers-repeater">Serial helpers (repeater)</h2>
+<pre><code>reliability
+wdt test
+ver
+advert
+set tx 14
+gps
+</code></pre>
+<h2 id="code-polish-applied-for-this-phase">Code polish applied for this phase</h2>
+<ol>
+<li>PA-safe GPS probe on <code>RAK_3401</code> (Slot A / IO2 only; never IO4 RESET or IO5 BUSY)</li>
+<li>Never drop IO2 for GPS sleep on RAK13302 stack</li>
+<li>Longer UART NMEA wait for RAK12501</li>
+<li>Safer FEM/boost startup timing + TX rail assert + VBAT warn</li>
+<li>Watchdog status / starve test CLI + persistent reboot counter</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.action.edit", "content.code.copy", "search.highlight", "search.suggest"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>
