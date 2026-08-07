@@ -2,6 +2,16 @@
 
 MeshCore is a lightweight, portable C++ library that enables multi-hop packet routing for embedded projects using LoRa and other packet radios. It is designed for developers who want to create resilient, decentralized communication networks that work without the internet.
 
+## W7EWH / David shared RAK3401 profiles
+
+This fork includes three shared build profiles for **RAK3401 + RAK13302 + RAK19007**:
+
+- `everett-companion-rak12500` — identity `W7EWH Companion`
+- `david-companion-rak12501` — identity `David Companion`
+- `david-repeater-rak12501` — identity `David Repeater`
+
+See [docs/W7EWH_RAK3401_PROFILES.md](docs/W7EWH_RAK3401_PROFILES.md), [docs/HARDWARE_MATRIX.md](docs/HARDWARE_MATRIX.md), [docs/HARDWARE_GPIO_INTERACTIONS.md](docs/HARDWARE_GPIO_INTERACTIONS.md), [docs/BUILD_AND_FLASH.md](docs/BUILD_AND_FLASH.md), and [docs/VERIFICATION_CHECKLIST.md](docs/VERIFICATION_CHECKLIST.md).
+
 ## 🔍 What is MeshCore?
 
 MeshCore now supports a range of LoRa devices, allowing for easy flashing without the need to compile firmware manually. Users can flash a pre-built binary using tools like Adafruit ESPTool and interact with the network through a serial console.

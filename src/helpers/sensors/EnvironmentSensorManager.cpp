@@ -165,7 +165,7 @@ static RAK12035_SoilMoisture RAK12035;
 #endif
 
 #ifdef RAK_WISBLOCK_GPS
-static uint32_t gpsResetPin = 0;
+static int gpsResetPin = -1;
 static bool i2cGPSFlag = false;
 static bool serialGPSFlag = false;
 #ifndef TELEM_RAK12500_ADDRESS
@@ -774,6 +774,30 @@ void EnvironmentSensorManager::initBasicGPS() {
 // gps code for rak might be moved to MicroNMEALoactionProvider
 // or make a new location provider ...
 #ifdef RAK_WISBLOCK_GPS
+
+#if defined(RAK_3401)
+// On RAK3401 + RAK13302 + RAK19007:
+//   WB_IO2 also enables the RAK13302 5V PA boost — must stay HIGH.
+//   WB_IO4 is SX126X_RESET and WB_IO5 is SX126X_BUSY — never probe those for GPS.
+static bool rakGpsPinControlsPaBoost(uint8_t ioPin) {
+  return ioPin == WB_IO2;
+}
+#endif
+
+static bool waitForSerialGpsNmea(unsigned long timeout_ms) {
+  const unsigned long start = millis();
+  while ((millis() - start) < timeout_ms) {
+    while (Serial1.available() > 0) {
+      const int c = Serial1.read();
+      if (c == '$') {
+        return true;  // NMEA sentence start (RAK12501 Quectel L76K / UART GNSS)
+      }
+    }
+    delay(10);
+  }
+  return Serial1.available() > 0;
+}
+
 void EnvironmentSensorManager::rakGPSInit(){
 
   Serial1.setPins(PIN_GPS_TX, PIN_GPS_RX);
@@ -784,6 +808,16 @@ void EnvironmentSensorManager::rakGPSInit(){
   Serial1.begin(9600);
   #endif
 
+#if defined(RAK_3401)
+  // Slot A only on the shared RAK19007 stack
+  if (!gpsIsAwake(WB_IO2)) {
+    MESH_DEBUG_PRINTLN("No GPS found");
+    gps_active = false;
+    gps_detected = false;
+    Serial1.end();
+    return;
+  }
+#else
   //search for the correct IO standby pin depending on socket used
   if(gpsIsAwake(WB_IO2)){
   }
@@ -798,6 +832,7 @@ void EnvironmentSensorManager::rakGPSInit(){
     Serial1.end();
     return;
   }
+#endif
 
   #ifndef FORCE_GPS_ALIVE // for use with repeaters, until GPS toggle is implimented
   //Now that GPS is found and set up, set to sleep for initial state
@@ -809,10 +844,23 @@ bool EnvironmentSensorManager::gpsIsAwake(uint8_t ioPin){
 
   //set initial waking state
   pinMode(ioPin,OUTPUT);
+#if defined(RAK_3401)
+  if (rakGpsPinControlsPaBoost(ioPin)) {
+    // Keep 3V3_S / RAK13302 5V boost enabled; do not power-cycle PA rail.
+    digitalWrite(ioPin, HIGH);
+    delay(200);
+  } else {
+    digitalWrite(ioPin,LOW);
+    delay(500);
+    digitalWrite(ioPin,HIGH);
+    delay(500);
+  }
+#else
   digitalWrite(ioPin,LOW);
   delay(500);
   digitalWrite(ioPin,HIGH);
   delay(500);
+#endif
 
   //Try to init RAK12500 on I2C
   if (ublox_GNSS.begin(Wire) == true){
@@ -834,12 +882,21 @@ bool EnvironmentSensorManager::gpsIsAwake(uint8_t ioPin){
 
     _location = &RAK12500_provider;
     return true;
-  } else if (Serial1.available()) {
-    MESH_DEBUG_PRINTLN("Serial GPS init correctly and is turned on");
+  } else if (waitForSerialGpsNmea(2000)) {
+    MESH_DEBUG_PRINTLN("Serial GPS / RAK12501 init correctly and is turned on");
+#if defined(RAK_3401)
+    // Do not bind sleep control to WB_IO2 (shared with RAK13302 PA boost).
+    gpsResetPin = -1;
+#else
 #ifdef PIN_GPS_EN
-    if(PIN_GPS_EN){
+    if (PIN_GPS_EN >= 0) {
       gpsResetPin = PIN_GPS_EN;
+    } else {
+      gpsResetPin = ioPin;
     }
+#else
+    gpsResetPin = ioPin;
+#endif
 #endif
     serialGPSFlag = true;
     gps_active = true;
@@ -847,7 +904,15 @@ bool EnvironmentSensorManager::gpsIsAwake(uint8_t ioPin){
     return true;
   }
 
+#if defined(RAK_3401)
+  if (rakGpsPinControlsPaBoost(ioPin)) {
+    digitalWrite(ioPin, HIGH);  // never float / disable PA boost rail
+  } else {
+    pinMode(ioPin, INPUT);
+  }
+#else
   pinMode(ioPin, INPUT);
+#endif
   MESH_DEBUG_PRINTLN("GPS did not init with this IO pin... try the next");
   return false;
 }
@@ -856,8 +921,10 @@ bool EnvironmentSensorManager::gpsIsAwake(uint8_t ioPin){
 void EnvironmentSensorManager::start_gps() {
   gps_active = true;
   #ifdef RAK_WISBLOCK_GPS
-    pinMode(gpsResetPin, OUTPUT);
-    digitalWrite(gpsResetPin, HIGH);
+    if (gpsResetPin >= 0) {
+      pinMode(gpsResetPin, OUTPUT);
+      digitalWrite(gpsResetPin, HIGH);
+    }
     return;
   #endif
 
@@ -872,8 +939,17 @@ void EnvironmentSensorManager::start_gps() {
 void EnvironmentSensorManager::stop_gps() {
   gps_active = false;
   #ifdef RAK_WISBLOCK_GPS
-    pinMode(gpsResetPin, OUTPUT);
-    digitalWrite(gpsResetPin, LOW);
+  #if defined(RAK_3401)
+    // Soft-stop only when sleep pin is shared with RAK13302 PA boost enable.
+    if (gpsResetPin < 0 || rakGpsPinControlsPaBoost((uint8_t)gpsResetPin)) {
+      MESH_DEBUG_PRINTLN("GPS soft-stopped (PA boost rail kept enabled)");
+      return;
+    }
+  #endif
+    if (gpsResetPin >= 0) {
+      pinMode(gpsResetPin, OUTPUT);
+      digitalWrite(gpsResetPin, LOW);
+    }
     return;
   #endif
 

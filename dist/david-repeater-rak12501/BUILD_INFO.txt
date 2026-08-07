@@ -1,0 +1,4 @@
+﻿profile: david-repeater-rak12501
+git_commit: 03b6ef4b0de98fc70b49ef10a6d0d61f8381fb7a
+built_at: 2026-08-06 20:18:40 -07:00
+pio_command: pio run -e david-repeater-rak12501

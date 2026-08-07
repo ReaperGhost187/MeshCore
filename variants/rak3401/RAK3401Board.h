@@ -6,16 +6,24 @@
 
 // built-ins
 #define  PIN_VBAT_READ    5
+#ifndef ADC_MULTIPLIER
 #define  ADC_MULTIPLIER   (3 * 1.73 * 1.187 * 1000)
+#endif
 
 #define PIN_3V3_EN (34)
 #define WB_IO2 PIN_3V3_EN
+
+#ifndef RAK13302_TX_WARN_MV
+#define RAK13302_TX_WARN_MV 3600
+#endif
 
 class RAK3401Board : public NRF52BoardDCDC {
 protected:
 #ifdef NRF52_POWER_MANAGEMENT
   void initiateShutdown(uint8_t reason) override;
 #endif
+  uint16_t last_tx_vbat_mv = 0;
+  unsigned long last_tx_voltage_warn_ms = 0;
 public:
   RAK3401Board() : NRF52Board("RAK3401_OTA") {}
   void begin();
@@ -38,6 +46,8 @@ public:
     return "RAK 3401";
   }
 
-  // TX/RX switching is handled by SX1262 DIO2 -> SKY66122 CTX (hardware-timed).
-  // No onBeforeTransmit/onAfterTransmit overrides needed.
+  // Assert PA rails before TX; CTX still comes from SX1262 DIO2 (hardware-timed).
+  void onBeforeTransmit() override;
+
+  uint16_t getLastTxBattMilliVolts() const { return last_tx_vbat_mv; }
 };

@@ -1,0 +1,42 @@
+name: Build W7EWH RAK3401 Profiles
+
+permissions:
+  contents: read
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'variants/rak3401/**'
+      - 'examples/simple_repeater/**'
+      - 'examples/companion_radio/**'
+      - 'scripts/build-all-profiles.*'
+      - '.github/workflows/build-w7ewh-profiles.yml'
+  pull_request:
+    paths:
+      - 'variants/rak3401/**'
+      - 'examples/simple_repeater/**'
+      - 'examples/companion_radio/**'
+      - 'scripts/build-all-profiles.*'
+      - '.github/workflows/build-w7ewh-profiles.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clone Repo
+        uses: actions/checkout@v4
+
+      - name: Setup Build Environment
+        uses: ./.github/actions/setup-build-environment
+
+      - name: Build all shared profiles
+        run: |
+          chmod +x scripts/build-all-profiles.sh
+          ./scripts/build-all-profiles.sh
+
+      - name: Upload dist artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: w7ewh-rak3401-profiles
+          path: dist

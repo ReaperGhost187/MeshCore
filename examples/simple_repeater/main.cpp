@@ -3,6 +3,10 @@
 
 #include "MyMesh.h"
 
+#if defined(ENABLE_REPEATER_RELIABILITY)
+  #include <RepeaterReliability.h>
+#endif
+
 #ifdef DISPLAY_CLASS
   #include "UITask.h"
   static UITask ui_task(display);
@@ -91,6 +95,11 @@ void setup() {
 
   the_mesh.begin(fs);
 
+#if defined(ENABLE_REPEATER_RELIABILITY)
+  // After filesystem mount + prefs load: persist reboot counter and arm WDT
+  repeaterReliabilityBegin();
+#endif
+
 #ifdef DISPLAY_CLASS
   ui_task.begin(the_mesh.getNodePrefs(), FIRMWARE_BUILD_DATE, FIRMWARE_VERSION);
 #endif
@@ -122,7 +131,14 @@ void loop() {
     Serial.print('\n');
     command[len - 1] = 0;  // replace newline with C string null terminator
     char reply[160];
+    reply[0] = 0;
+#if defined(ENABLE_REPEATER_RELIABILITY)
+    if (!repeaterReliabilityHandleCommand(command, reply)) {
+      the_mesh.handleCommand(0, command, reply);  // NOTE: there is no sender_timestamp via serial!
+    }
+#else
     the_mesh.handleCommand(0, command, reply);  // NOTE: there is no sender_timestamp via serial!
+#endif
     if (reply[0]) {
       Serial.print("  -> "); Serial.println(reply);
     }
@@ -151,6 +167,9 @@ void loop() {
   ui_task.loop();
 #endif
   rtc_clock.tick();
+#if defined(ENABLE_REPEATER_RELIABILITY)
+  repeaterReliabilityLoop();
+#endif
 
   if (the_mesh.getNodePrefs()->powersaving_enabled && !the_mesh.hasPendingWork()) {
 #if defined(NRF52_PLATFORM)

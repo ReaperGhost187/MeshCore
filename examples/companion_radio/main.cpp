@@ -156,6 +156,13 @@ void setup() {
     #endif
   );
 
+  // Sensors/GPS before SoftDevice BLE: avoids Serial1/I2C probe delays racing
+  // BLE advertising/connection callbacks during first boot.
+  sensors.begin();
+#if ENV_INCLUDE_GPS == 1
+  the_mesh.applyGpsPrefs();
+#endif
+
 #ifdef BLE_PIN_CODE
   serial_interface.begin(BLE_NAME_PREFIX, the_mesh.getNodePrefs()->node_name, the_mesh.getBLEPin());
 #else
@@ -229,10 +236,12 @@ void setup() {
   #error "need to define filesystem"
 #endif
 
+#if !defined(NRF52_PLATFORM) && !defined(STM32_PLATFORM)
+  // NRF52/STM32 already started sensors before the companion serial/BLE interface.
   sensors.begin();
-
 #if ENV_INCLUDE_GPS == 1
   the_mesh.applyGpsPrefs();
+#endif
 #endif
 
 #ifdef DISPLAY_CLASS

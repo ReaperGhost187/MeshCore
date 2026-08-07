@@ -25,7 +25,7 @@ void NRF52Board::begin() {
 #ifdef NRF52_POWER_MANAGEMENT
 #include "nrf.h"
 
-// Power Management global variables
+// Power Management global variables (used by board reliability helpers)
 uint32_t g_nrf52_reset_reason = 0;     // Reset/Startup reason
 uint8_t g_nrf52_shutdown_reason = 0;   // Shutdown reason
 

@@ -874,7 +874,10 @@ MyMesh::MyMesh(mesh::MainBoard &board, mesh::Radio &radio, mesh::MillisecondCloc
 
   // defaults
   memset(&_prefs, 0, sizeof(_prefs));
-  _prefs.airtime_factor = 1.0;
+#ifndef DEFAULT_AIRTIME_FACTOR
+  #define DEFAULT_AIRTIME_FACTOR 1.0
+#endif
+  _prefs.airtime_factor = DEFAULT_AIRTIME_FACTOR;
   _prefs.rx_delay_base = 0.0f;   // turn off by default, was 10.0;
   _prefs.tx_delay_factor = 0.5f; // was 0.25f
   _prefs.direct_tx_delay_factor = 0.3f; // was 0.2

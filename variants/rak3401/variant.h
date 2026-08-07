@@ -92,8 +92,10 @@ extern "C"
 
 #define PIN_AREF (2)
 #define PIN_NFC1 (9)
+// WB_IO5 historically aliases NFC1, but on RAK3401+RAK13302 pin 9 is SX126X_BUSY.
+// Do not use WB_IO5 for sensors/GPS on this stack.
 #define WB_IO5 PIN_NFC1
-#define WB_IO4 (4)
+#define WB_IO4 (4)  // historical WisBlock IO4 — same pin as SX126X_RESET (LoRa-owned)
 #define PIN_NFC2 (10)
 
 static const uint8_t AREF = PIN_AREF;
@@ -188,8 +190,14 @@ static const uint8_t AREF = PIN_AREF;
 // Power is on the controllable 3V3_S rail
 #define PIN_GPS_PPS (17) // Pulse per second input from the GPS
 
-#define PIN_GPS_RX PIN_SERIAL1_RX
-#define PIN_GPS_TX PIN_SERIAL1_TX
+// MeshCore Serial1.setPins(PIN_GPS_TX, PIN_GPS_RX) expects the MCU RX/TX pins
+// crossed vs GPS signal names (same convention as rak4631 platformio.ini).
+#ifndef PIN_GPS_RX
+#define PIN_GPS_RX PIN_SERIAL1_TX
+#endif
+#ifndef PIN_GPS_TX
+#define PIN_GPS_TX PIN_SERIAL1_RX
+#endif
 
 #define PIN_GPS_1PPS PIN_GPS_PPS
 #define GPS_BAUD_RATE 9600
@@ -204,7 +212,8 @@ static const uint8_t AREF = PIN_AREF;
 #undef AREF_VOLTAGE
 #define AREF_VOLTAGE 3.0
 #define VBAT_AR_INTERNAL AR_INTERNAL_3_0
-#define ADC_MULTIPLIER 1.73
+// Battery scale for RAK3401Board::getBattMilliVolts lives in RAK3401Board.h
+// (ADC_MULTIPLIER = 3 * 1.73 * 1.187 * 1000). Do not redefine here.
 
 #define HAS_RTC 1
 
@@ -213,6 +222,8 @@ static const uint8_t AREF = PIN_AREF;
 #ifdef __cplusplus
 }
 #endif
+
+#include "GpioOwnership.h"
 
 /*----------------------------------------------------------------------------
  *        Arduino objects - C++ only
